@@ -1,0 +1,16 @@
+# temp/audio/logs
+*.wav
+*.ogg
+*.mp3
+/tmp/*
+dunst_sound.log
+
+# models (do NOT commit)
+*.onnx
+*.onnx.json
+
+# editor
+*.swp
+*.swo
+*~
+

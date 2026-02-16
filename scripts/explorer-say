@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+MODEL="$HOME/.local/share/piper/en_US-lessac-medium.onnx"
+CONF="$HOME/.local/share/piper/en_US-lessac-medium.onnx.json"
+TMP="/tmp/explorer_say.wav"
+
+msg="${*:-}"
+
+# Fail quietly if voice model isn't present
+[ -f "$MODEL" ] || exit 0
+[ -f "$CONF" ]  || exit 0
+[ -n "$msg" ]    || exit 0
+
+# Generate voice then play it
+printf "%s" "$msg" | /usr/bin/piper-tts -m "$MODEL" -c "$CONF" -f "$TMP" >/dev/null 2>&1 || exit 0
+/usr/bin/pw-cat -p "$TMP" >/dev/null 2>&1 || exit 0
+
